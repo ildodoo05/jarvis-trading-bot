@@ -1,6 +1,6 @@
 # NOTE di progetto — Bot di trading criptovalute
 
- Ultimo aggiornamento: 15/12/2026 (creazione del progetto + verifiche eseguite)
+ Ultimo aggiornamento: 17/12/2026 (interfaccia Jarvis, exe, installer, GitHub)
 
 ## Cosa è stato fatto finora
 
@@ -69,6 +69,30 @@
   sotto SMA50 46.500,31: nessun incrocio, quindi il bot non ha
   comprato — comportamento corretto, non un guasto. Lunghe attese
   senza operazioni sono normali per segnali su candele orarie.
+- Interfaccia grafica `jarvis_gui.py` stile J.A.R.V.I.S.: pannelli
+  scuri/ciano, reattore centrale animato, prezzo/SMA/segnale live,
+  portafoglio paper, pulsanti AVVIA PAPER / FERMA / BACKTEST /
+  apri trades.csv, registro messaggi. Solo paper: forza
+  `mode: paper` e non usa mai chiavi API. Riusa `bot.ciclo` in un
+  thread: stesse regole di rischio della versione da terminale.
+- `bot.py`/`backtest.py` adattati agli eseguibili: la cartella dei
+  file è accanto all'.exe quando "congelato" con PyInstaller,
+  con valori di riserva in CONFIG_DEFAULT se config.yaml manca.
+- Eseguibile `JarvisTradingBot.exe` (PyInstaller onefile+windowed,
+  ~23 MB) verificato da cartella pulita con solo exe+config.
+- Installer Inno Setup (`installer.iss`, ~25 MB): installazione
+  per-utente senza admin in %LOCALAPPDATA%\JarvisTradingBot,
+  scorciatoie Desktop/Menu, config.yaml con onlyifdoesntexist,
+  nessun .env/chiavi inclusi. Installazione silenziosa di prova
+  riuscita e app installata avviata OK su questa macchina.
+- Script `build_windows.ps1` per rigenerare exe+installer.
+- Repository GitHub pubblico creato e codice caricato:
+  https://github.com/ildodoo05/jarvis-trading-bot
+  Release v1.0.0 con JarvisTradingBot.exe e
+  JarvisTradingBot-Setup.exe allegati:
+  https://github.com/ildodoo05/jarvis-trading-bot/releases/tag/v1.0.0
+  Nel repo NON ci sono: .env, .venv, log, trades.csv, dist/build
+  (esclusi via .gitignore; binari solo nelle Release).
 
 ## Cosa resta da fare
 
@@ -83,6 +107,16 @@
   consapevolmente (config + `.env` + "SI" a ogni avvio).
 
 ## Come avviare il bot e il backtest
+
+Uso consigliato (interfaccia Jarvis, anche senza installare Python):
+scarica `JarvisTradingBot-Setup.exe` dalle Release GitHub
+(https://github.com/ildodoo05/jarvis-trading-bot/releases/tag/v1.0.0),
+installalo, apri "Jarvis Trading Bot" e premi ▶ AVVIA PAPER.
+È solo simulazione: prezzi veri Binance, 1000 USDT finti, nessun
+ordine reale e nessuna API key. File creati in
+%LOCALAPPDATA%\JarvisTradingBot (trades.csv, bot.log, config.yaml).
+
+Da terminale (alternativa):
 
 Installazione (una volta sola, PowerShell):
 
