@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.log
+trades.csv
+backtest_trades.csv
+dist/
+build/
+installer-output/
+*.spec

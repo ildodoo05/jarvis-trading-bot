@@ -1,0 +1,35 @@
+# ============================================================
+# CONFIGURAZIONE DEL BOT DI TRADING
+# Modifica questo file per cambiare comportamento e parametri.
+# Le API key NON vanno mai qui: vanno solo nel file .env
+# ============================================================
+
+# Modalità di funzionamento:
+#   "paper" = SIMULAZIONE con dati reali Binance, soldi finti (default, sicuro)
+#   "live"  = ORDINI REALI con soldi veri (disattivata finché non la cambi tu)
+mode: "paper"
+
+# Exchange e mercato
+exchange: "binance"
+symbol: "BTC/USDT"     # coppia da tradare
+timeframe: "1h"        # candele da 1 ora
+
+# Strategia: incrocio medie mobili semplici (SMA)
+sma_fast: 20           # media veloce (20 ore)
+sma_slow: 50           # media lenta (50 ore)
+
+# Capitale iniziale della simulazione paper (in USDT, soldi finti)
+initial_balance_usdt: 1000
+
+# --- Gestione del rischio (obbligatoria in entrambe le modalità) ---
+max_position_pct: 10       # max 10% del capitale per operazione
+max_daily_loss_pct: 5      # blocco bot se perdita giornaliera > 5%
+stop_loss_pct: 2           # stop loss: -2% dal prezzo di ingresso
+take_profit_pct: 4         # take profit: +4% dal prezzo di ingresso (rapporto 1:2)
+
+# Ogni quanto controllare il mercato (secondi). Con candele da 1 ora,
+# controllare ogni 60 secondi è più che sufficiente.
+loop_seconds: 60
+
+# Quante candele scaricare a ogni controllo (ne servono almeno sma_slow + 2)
+ohlcv_limit: 100
