@@ -20,6 +20,15 @@ e non manda mai ordini reali. Nessuna API key necessaria.
    medie SMA 20/50, segnale, saldo finto (1000 USDT), profitto/perdita
    e operazioni. I prezzi sono veri (Binance), gli ordini sono simulati:
    **nessun ordine reale parte mai da questa interfaccia**.
+   A schermo vedrai sempre, in parole semplici:
+   - **COSA STA PENSANDO JARVIS**: perché compra o aspetta, con i numeri;
+   - **PROSSIMO TRADE PIÙ PROBABILE**: nome (BTC/USDT), azione secondo le
+     regole, prezzo, importo, quantità stimata, stop loss e take profit
+     (è uno scenario basato sulle regole, non una previsione del mercato);
+   - **GRAFICO** con prezzo e le due medie mobili;
+   - quando avviene un trade: **banner colorato a tutto schermo** per
+     30 secondi, riga evidenziata nel registro, suono e campo
+     "ULTIMO TRADE" aggiornato.
 4. **■ FERMA** ferma il bot; **BACKTEST 6 MESI** prova la strategia
    sugli ultimi 6 mesi; **APRI trades.csv** mostra il registro operazioni.
 5. I file creati dall'app (operazioni, log, configurazione) stanno

@@ -93,6 +93,27 @@
   https://github.com/ildodoo05/jarvis-trading-bot/releases/tag/v1.0.0
   Nel repo NON ci sono: .env, .venv, log, trades.csv, dist/build
   (esclusi via .gitignore; binari solo nelle Release).
+- Interfaccia aggiornata (v1.1.0, 17/12/2026) su richiesta dell'utente:
+  - Pannello "COSA STA PENSANDO JARVIS": spiega in italiano semplice
+    perché compra o aspetta (valori SMA, distanza %, direzione
+    dell'incrocio, stima indicativa delle ore all'incrocio se il
+    ritmo continua, forza dell'avvicinamento).
+  - Pannello "PROSSIMO TRADE PIÙ PROBABILE (secondo le regole)":
+    nome BTC/USDT, azione secondo le regole, prezzo, importo (10%),
+    quantità stimata, stop loss, take profit e rischio max in USDT.
+    Presentato come scenario da regole, non come previsione.
+    Con posizione aperta mostra la vendita probabile e i livelli SL/TP.
+  - Grafico in tempo reale: prezzo (ciano), SMA veloce (ambra),
+    SMA lenta (verde), ultime 100 candele orarie, scala prezzi.
+  - Trade ben visibili: banner colorato a tutto schermo per 30s
+    (verde acquisto/profitto, rosso vendita in perdita), riga
+    evidenziata nel registro, suono breve, campo ULTIMO TRADE.
+    Rilevamento verificato con acquisto/vendita simulati in test.
+  - Layout compattato per stare in finestra intera (zoomed):
+    corretto un pannello registro tagliato fuori dallo schermo,
+    verificato con screenshot a 1920x1080.
+  - Release v1.1.0 con exe e installer aggiornati:
+    https://github.com/ildodoo05/jarvis-trading-bot/releases/tag/v1.1.0
 
 ## Cosa resta da fare
 
