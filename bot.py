@@ -55,15 +55,15 @@ CONFIG_DEFAULT = {
     "mode": "paper",
     "exchange": "binance",
     "symbol": "BTC/USDT",
-    "timeframe": "1h",
-    "sma_fast": 20,
-    "sma_slow": 50,
+    "timeframe": "15m",
+    "sma_fast": 9,
+    "sma_slow": 21,
     "initial_balance_usdt": 1000,
     "max_position_pct": 10,
     "max_daily_loss_pct": 5,
     "stop_loss_pct": 2,
     "take_profit_pct": 4,
-    "loop_seconds": 60,
+    "loop_seconds": 30,
     "ohlcv_limit": 100,
 }
 
@@ -398,9 +398,9 @@ def ciclo(portafoglio, exchange, config, modalita):
     segnale = valuta_segnale(chiusure_chiuse, config["sma_fast"], config["sma_slow"])
 
     if segnale == "BUY" and portafoglio.quantita == 0:
-        compra(portafoglio, exchange, config, modalita, prezzo, "incrocio_sma_20_50")
+        compra(portafoglio, exchange, config, modalita, prezzo, "incrocio_medie_mobili")
     elif segnale == "SELL" and portafoglio.quantita > 0:
-        vendi(portafoglio, exchange, config, modalita, prezzo, "incrocio_sma_20_50")
+        vendi(portafoglio, exchange, config, modalita, prezzo, "incrocio_medie_mobili")
 
     log.info(f"Prezzo {config['symbol']}: {prezzo:,.2f} USDT | "
              f"Saldo: {portafoglio.valore_totale(prezzo):,.2f} USDT | "

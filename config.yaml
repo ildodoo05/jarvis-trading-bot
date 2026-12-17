@@ -12,11 +12,11 @@ mode: "paper"
 # Exchange e mercato
 exchange: "binance"
 symbol: "BTC/USDT"     # coppia da tradare
-timeframe: "1h"        # candele da 1 ora
+timeframe: "15m"       # candele da 15 minuti (molti più segnali rispetto a 1h)
 
 # Strategia: incrocio medie mobili semplici (SMA)
-sma_fast: 20           # media veloce (20 ore)
-sma_slow: 50           # media lenta (50 ore)
+sma_fast: 9            # media veloce (9 candele = 2,25 ore)
+sma_slow: 21           # media lenta (21 candele = 5,25 ore)
 
 # Capitale iniziale della simulazione paper (in USDT, soldi finti)
 initial_balance_usdt: 1000
@@ -27,9 +27,9 @@ max_daily_loss_pct: 5      # blocco bot se perdita giornaliera > 5%
 stop_loss_pct: 2           # stop loss: -2% dal prezzo di ingresso
 take_profit_pct: 4         # take profit: +4% dal prezzo di ingresso (rapporto 1:2)
 
-# Ogni quanto controllare il mercato (secondi). Con candele da 1 ora,
-# controllare ogni 60 secondi è più che sufficiente.
-loop_seconds: 60
+# Ogni quanto controllare il mercato (secondi). Con candele da 15 minuti,
+# controllare ogni 30 secondi tiene sotto controllo stop loss/take profit.
+loop_seconds: 30
 
 # Quante candele scaricare a ogni controllo (ne servono almeno sma_slow + 2)
 ohlcv_limit: 100

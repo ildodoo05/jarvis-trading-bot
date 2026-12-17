@@ -7,7 +7,7 @@
 # Uso:  python backtest.py
 #
 # Applica le stesse regole del bot (stesso config.yaml):
-#   - SMA 20/50 su BTC/USDT, candele da 1 ora
+#   - SMA veloci/lente da config.yaml su BTC/USDT (candele da 15 minuti)
 #   - massimo 10% del capitale per operazione
 #   - una sola posizione alla volta
 #   - stop loss 2% e take profit 4%
@@ -76,7 +76,7 @@ def main():
     picco = capitale
     max_drawdown = 0.0
 
-    print("Scarico i dati storici da Binance (ultimi 6 mesi, candele da 1 ora)...")
+    print(f"Scarico i dati storici da Binance (ultimi 6 mesi, candele da {config['timeframe']})...")
     exchange = ccxt.binance({"enableRateLimit": True})
     candele = scarica_storico(exchange, config["symbol"], config["timeframe"], mesi=6)
     if len(candele) < config["sma_slow"] + 10:

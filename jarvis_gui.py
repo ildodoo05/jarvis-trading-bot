@@ -45,7 +45,7 @@ VERDE = "#2ee6a8"         # ok / profitti
 
 
 def calcola_dati_mercato(chiusure_chiuse, periodo_veloce, periodo_lento):
-    """Da una lista di chiusure orarie calcola i valori da mostrare.
+    """Da una lista di chiusure delle candele calcola i valori da mostrare.
     Funzione pura (niente schermo): si può provare da sola nei test.
     Restituisce anche le serie storiche per grafico e ragionamento."""
     serie_veloce = calcola_sma(chiusure_chiuse, periodo_veloce)
@@ -72,6 +72,22 @@ def calcola_dati_mercato(chiusure_chiuse, periodo_veloce, periodo_lento):
     }
 
 
+def minuti_candela(timeframe):
+    """Converte un formato ccxt ('15m', '1h', '4h', '1d') in minuti."""
+    tf = str(timeframe or "1h").strip().lower()
+    try:
+        numero = int(tf[:-1])
+    except (ValueError, IndexError):
+        return 60
+    if tf.endswith("m"):
+        return numero
+    if tf.endswith("h"):
+        return numero * 60
+    if tf.endswith("d"):
+        return numero * 1440
+    return 60
+
+
 def genera_pensieri(sma_v, sma_l, gap_pct, gap_serie, segnale, prezzo,
                     in_posizione, quantita, ingresso, stop_loss, take_profit,
                     valore_portafoglio, config):
@@ -94,9 +110,11 @@ def genera_pensieri(sma_v, sma_l, gap_pct, gap_serie, segnale, prezzo,
             avvicinamento = abs(gap_prima) - abs(gap_pct)  # >0 = si avvicinano
             if avvicinamento > 0:
                 si_avvicinano = True
-                velocita = avvicinamento / 10  # % all'ora, indicativo
+                velocita = avvicinamento / 10  # % per candela, indicativo
                 if velocita > 0:
-                    ore_stimate = abs(gap_pct) / velocita
+                    candele_stimate = abs(gap_pct) / velocita
+                    # Da numero di candele a tempo reale (es. 15m -> minuti)
+                    ore_stimate = candele_stimate * minuti_candela(config.get("timeframe")) / 60
     if ore_stimate is None:
         forza = "BASSA"
     elif ore_stimate < 12:
@@ -133,8 +151,9 @@ def genera_pensieri(sma_v, sma_l, gap_pct, gap_serie, segnale, prezzo,
         avvic = ""
         if si_avvicinano and ore_stimate is not None and ore_stimate < 500:
             direzione = "in giù (verso un segnale di vendita)" if sopra else "in su (verso un segnale di acquisto)"
+            tempo = f"~{ore_stimate * 60:.0f} minuti" if ore_stimate < 1 else f"~{ore_stimate:.0f} ore"
             avvic = (f"\nLe medie si stanno avvicinando: incrocio {direzione} "
-                     f"possibile tra ~{ore_stimate:.0f} ore se continua così (indicativo).")
+                     f"possibile tra {tempo} se continua così (indicativo).")
         pensiero = riga_trend + "\n" + decisione + avvic
 
         quantita_prevista = budget / prezzo if prezzo else 0
@@ -712,7 +731,7 @@ class FinestraJarvis:
 
     def disegna_grafico(self):
         """Grafico semplice: prezzo (ciano), media veloce (ambra),
-        media lenta (verde) delle ultime 100 candele orarie."""
+        media lenta (verde) delle ultime 100 candele."""
         t = self.grafico
         larghezza = max(300, t.winfo_width())
         altezza = max(80, t.winfo_height())

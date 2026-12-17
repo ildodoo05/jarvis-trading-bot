@@ -2,8 +2,9 @@
 # strategy.py - La strategia di trading (incrocio di medie mobili)
 #
 # Come funziona, in parole semplici:
-#   - Calcoliamo la media dei prezzi delle ultime 20 ore (SMA veloce)
-#     e delle ultime 50 ore (SMA lenta).
+#   - Calcoliamo la media dei prezzi delle ultime 9 candele (SMA veloce)
+#     e delle ultime 21 candele (SMA lenta). Con candele da 15 minuti
+#     (config.yaml) sono segnali molto più frequenti che con le 1 ora.
 #   - Se la media veloce INCROCIA dal basso verso l'alto la media lenta,
 #     è un segnale di possibile salita -> compriamo ("BUY").
 #   - Se la media veloce incrocia dall'alto verso il basso,

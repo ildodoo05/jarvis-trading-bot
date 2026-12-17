@@ -114,6 +114,26 @@
     verificato con screenshot a 1920x1080.
   - Release v1.1.0 con exe e installer aggiornati:
     https://github.com/ildodoo05/jarvis-trading-bot/releases/tag/v1.1.0
+- Modalità frequente (v1.2.0, 17/12/2026) su richiesta dell'utente
+  ("molti più trade, molto più spesso"): confrontate con backtest
+  di 6 mesi (con commissioni stimate 0,1% a lato) più varianti:
+  1h 20/50 = 54 trade, -1,1%; 15m 20/50 = 200 trade, -3,1%;
+  15m 9/21 = 490 trade, -10,6%; 5m 9/21 = 1.451 trade, -26,2%;
+  1m 9/21 = 7.182 trade, -77,2%. Scelta: candele 15m, SMA 9/21,
+  SL 2% / TP 4% (invariati), controlli ogni 30s. Backtest ufficiale
+  (senza commissioni, come nel programma): -1,32%, 490 operazioni,
+  33,9% vincenti. AVVISO: con commissioni reali Binance spot il
+  risultato peggiora di circa 9-10 punti (le commissioni su
+  ~490 operazioni pesano più del segnale): è una modalità da
+  simulazione/osservazione, assolutamente da non usare in live
+  così com'è. Per tornare alla versione tranquilla basta rimettere
+  in config.yaml: timeframe "1h", sma_fast 20, sma_slow 50,
+  loop_seconds 60 e reinstallare/aggiornare il config.
+  Il config installato NON viene sovrascritto dall'installer
+  (onlyifdoesntexist): per aggiornare un'installazione esistente
+  va cancellato prima %LOCALAPPDATA%\JarvisTradingBot\config.yaml.
+  Release v1.2.0:
+  https://github.com/ildodoo05/jarvis-trading-bot/releases/tag/v1.2.0
 
 ## Cosa resta da fare
 

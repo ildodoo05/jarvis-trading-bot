@@ -2,7 +2,10 @@
 
 Bot semplice e commentato in italiano. Scarica i prezzi reali e pubblici
 di Bitcoin (BTC/USDT) da Binance e applica la strategia di incrocio
-delle medie mobili SMA 20/50 su candele da 1 ora.
+delle medie mobili SMA 9/21 su candele da 15 minuti: segnali molto
+più frequenti della versione originale a 1 ora (490 operazioni in
+6 mesi di backtest contro 54). Più trade significa anche più rumore
+e, nel mondo reale, più commissioni: vedi l'avviso in fondo.
 
 **Di default gira in modalità `paper` (simulazione):** usa 1000 USDT finti
 e non manda mai ordini reali. Nessuna API key necessaria.
@@ -17,7 +20,7 @@ e non manda mai ordini reali. Nessuna API key necessaria.
    senza installare nulla.
 2. Apri **Jarvis Trading Bot** dal Desktop o dal menu Start.
 3. Premi **▶ AVVIA PAPER**: il pannello mostrerà in tempo reale prezzo,
-   medie SMA 20/50, segnale, saldo finto (1000 USDT), profitto/perdita
+   medie mobili SMA 9/21 (candele 15m), segnale, saldo finto (1000 USDT), profitto/perdita
    e operazioni. I prezzi sono veri (Binance), gli ordini sono simulati:
    **nessun ordine reale parte mai da questa interfaccia**.
    A schermo vedrai sempre, in parole semplici:
